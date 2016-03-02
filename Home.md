@@ -38,6 +38,9 @@ Unleash the full power of the ACF PRO plugin to extend WordPress menu functional
 		$attributes .= ! empty( $item->target )     ? ' target="' . esc_attr( $item->target     ) . '"' : '';
 		$attributes .= ! empty( $item->xfn )        ? ' rel="'    . esc_attr( $item->xfn        ) . '"' : '';
 		$attributes .= ! empty( $item->url )        ? ' href="'   . esc_attr( $item->url        ) . '"' : '';
+                //HERE IT IS
+                $link_css_class = get_field( 'link_css_class', $item->ID );
+                $attributes .= ! empty( $link_css_class )   ? ' class="'  . esc_attr( $link_css_class   ) . '"' : '';
 
 		$item_output = $args->before;
 		$item_output .= '<a' . $attributes . '>';
