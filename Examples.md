@@ -55,3 +55,18 @@ In this example we're getting the value of field called "link_css_class" to set 
             $output .= "</li>\n";
         }
     }
+
+
+
+**Get fields value using menu object in page template**
+
+	$menu = wp_get_nav_menu_object ( 'main-menu' );
+
+	$menu_items = wp_get_nav_menu_items( $menu->term_id );
+	
+	foreach( $menu_items as $menu_item ) {
+                // getting id of image from the acf field
+		$menu_item_featured_image = get_field( 'featured_image', $menu_item->ID );
+                // displaying the image
+                echo wp_get_attachment_image( $menu_item_featured_image, 'thumbnail' );
+	}
