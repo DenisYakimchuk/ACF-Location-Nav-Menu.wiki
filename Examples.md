@@ -3,6 +3,8 @@ Here we will consider some examples of getting the field values of menu items.
 
 **getting field value in Walker_Nav_Menu**
 
+In this example we're getting the value of field called "link_css_class" to set it for <a> tag as class attribute.
+
 
     class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
         function start_lvl( &$output, $depth = 0, $args = array() ) {
