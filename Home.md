@@ -6,17 +6,16 @@ Unleash the full power of the ACF PRO plugin to extend WordPress menu functional
 
 **getting field value in Walker_Nav_Menu**
 
-`<?php class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {`
+`//Custom Menu Walker`
+`class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {`
 	`function start_lvl( &$output, $depth = 0, $args = array() ) {`
 		`$indent = str_repeat( "\t", $depth );`
 		`$output .= "\n$indent<ul class=\"sub-menu\">\n";`
 	`}`
-
 	`function end_lvl( &$output, $depth = 0, $args = array() ) {`
 		`$indent = str_repeat( "\t", $depth );`
 		`$output .= "$indent</ul>\n";`
 	`}`
-
 	`function start_el( &$output, $item, $depth = 0, $args = array(), $id = 0 ) {`
 		`global $wp_query;`
 		`$indent = ( $depth ) ? str_repeat( "\t", $depth ) : '';`
@@ -47,8 +46,10 @@ Unleash the full power of the ACF PRO plugin to extend WordPress menu functional
 
 		`$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );`
 	`}`
-
 	`function end_el( &$output, $item, $depth = 0, $args = array() ) {`
 		`$output .= "</li>\n";`
 	`}`
-`} ?>`
+`}`
+
+
+
